@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S. Priyadharshini | Computer Science Student</title>
+<meta name="description" content="Portfolio of S. Priyadharshini, a Computer Science student learning Python, AI/ML, Data Science and cloud computing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f0; --ink:#16211d; --muted:#51615b; --line:#c5d2cc; --accent:#2b6b5a; --accent-ink:#ffffff;
+  --head:"Fraunces",Georgia,serif; --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121a17; --ink:#e6eeea; --muted:#9db0a8; --line:#2a3833; --accent:#7fc7b0; --accent-ink:#0f1815;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 var(--body)}
+main{max-width:46rem;margin:0 auto;padding:4rem 1.4rem 3rem}
+h1{font:700 clamp(2.6rem,9vw,4.4rem)/1.02 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
+h2{font:500 1.5rem/1.2 var(--head);margin:0 0 1rem}
+p{margin:0 0 1rem;max-width:38rem}
+.lead{font-size:1.2rem;color:var(--muted)}
+section{padding:2.2rem 0;border-top:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.btn{display:inline-block;padding:.6rem 1.1rem;border:1.5px solid var(--accent);border-radius:.4rem;color:var(--accent);text-decoration:none;font-weight:500}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{opacity:.85}
+a{color:var(--accent)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details{border:1px solid var(--line);border-radius:.4rem;margin:0 0 .8rem}
+summary{cursor:pointer;padding:.8rem 1rem;font-weight:500}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.proj{padding:0 1rem 1rem}
+.proj h3{font:500 1.05rem/1.3 var(--head);margin:1.2rem 0 .5rem}
+pre{margin:0;padding:.8rem 1rem;overflow-x:auto;background:var(--line);border-radius:.3rem;font-size:.85rem;line-height:1.5}
+pre code{font-family:ui-monospace,Consolas,monospace;background:none;padding:0}
+.proj ol{padding-left:1.3rem;margin:0}
+.proj li{margin-bottom:.4rem}
+.proj code{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+dl{margin:0;display:grid;grid-template-columns:8.5rem 1fr;gap:.6rem 1rem}
+dt{color:var(--muted)}
+dd{margin:0}
+footer{max-width:44rem;margin:0 auto;padding:0 1.4rem 3rem;color:var(--muted);font-size:.9rem}
+@media (max-width:30rem){dl{grid-template-columns:1fr;gap:.1rem}dd{margin-bottom:.8rem}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>S. Priyadharshini</h1>
+    <p class="lead">Computer Science student building skills in Python, AI/ML, Data Science and cloud computing.</p>
+    <div class="links">
+      <a class="btn main" href="https://www.linkedin.com/in/priyadharshini-s-61b735430">LinkedIn</a>
+      <a class="btn" href="https://github.com/dharshinipriyasenthil123-blip">GitHub</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I study Computer Science at Nehru Memorial College, Bharathidasan University, Tiruchirappalli. I enjoy turning what I learn into small projects and notes that I can share.</p>
+    <p>I am looking for an internship where I can apply Python and web skills and grow towards AI/ML and Data Science.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Using now</dt>
+      <dd>Python, HTML, Canva</dd>
+      <dt>Learning</dt>
+      <dd>AI/ML, Data Science, cloud computing</dd>
+    </dl>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p>Python mini projects. Tap a project to see its code, output and explanation.</p>
+    <details>
+      <summary>Password Strength Checker</summary>
+      <div class="proj">
+        <p>Checks a password and tells if it is Weak, Medium or Strong.</p>
+        <h3>Code</h3>
+        <pre><code>password = input(&quot;Enter a password: &quot;)   # Step 1: ask the user for a password
+
+score = 0   # Step 2: score starts at 0
+
+# Steps 3 and 4: check each rule and add 1 point if it is followed
+if len(password) &gt;= 8:                          # rule 1: at least 8 characters
+    score += 1
+if any(c.islower() for c in password):          # rule 2: has a small letter
+    score += 1
+if any(c.isupper() for c in password):          # rule 3: has a capital letter
+    score += 1
+if any(c.isdigit() for c in password):          # rule 4: has a number
+    score += 1
+if any(not c.isalnum() for c in password):      # rule 5: has a symbol like @ or #
+    score += 1
+
+# Step 5: show the score and the strength
+print(&quot;Score:&quot;, score, &quot;out of 5&quot;)
+
+if score &lt;= 2:
+    print(&quot;Weak password&quot;)
+elif score &lt;= 4:
+    print(&quot;Medium password&quot;)
+else:
+    print(&quot;Strong password&quot;)</code></pre>
+        <h3>Output</h3>
+        <pre><code>Enter a password: Priya@2026
+Score: 5 out of 5
+Strong password</code></pre>
+        <h3>Explanation</h3>
+        <ol>
+          <li><code>password = input()</code> – Gets a password from the user.</li>
+          <li><code>score = 0</code> – Initializes the score to zero.</li>
+          <li><code>len(password) &gt;= 8</code> – Checks whether the password has at least 8 characters.</li>
+          <li><code>islower()</code> – Checks for small letters (a–z).</li>
+          <li><code>isupper()</code> – Checks for capital letters (A–Z).</li>
+          <li><code>isdigit()</code> – Checks for numbers (0–9).</li>
+          <li><code>isalnum()</code> – Checks for symbols using <code>not</code>.</li>
+          <li><code>any()</code> – Checks whether at least one character matches the condition.</li>
+          <li><code>score += 1</code> – Adds one point for each rule followed.</li>
+          <li><code>print()</code> – Displays the total score out of 5.</li>
+          <li><code>if</code>, <code>elif</code>, <code>else</code> – Displays the password strength:<br>• 0–2: Weak<br>• 3–4: Medium<br>• 5: Strong</li>
+        </ol>
+        <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project/blob/main/password_strength_checker.py">View password_strength_checker.py on GitHub</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>Password Generator</summary>
+      <div class="proj">
+        <p>Creates a random password of the length you choose.</p>
+        <h3>Code</h3>
+        <pre><code>import random    # used to pick random characters
+import string    # has ready-made lists of letters, digits and symbols
+
+length = int(input(&quot;Enter password length: &quot;))   # Step 1: ask for the length
+
+# Step 2: all characters the password can use
+characters = string.ascii_letters + string.digits + string.punctuation
+
+password = &quot;&quot;   # Step 3: start with an empty password
+
+# Step 4: repeat once for each character
+for i in range(length):
+    password += random.choice(characters)    # pick one random character and add it
+
+# Step 5: show the password
+print(&quot;Your password:&quot;, password)</code></pre>
+        <h3>Output</h3>
+        <pre><code>Enter password length: 12
+Your password: JYynOehtJ;xy</code></pre>
+        <h3>Explanation</h3>
+        <ol>
+          <li><code>import random</code> – Lets the program pick random values.</li>
+          <li><code>import string</code> – Gives ready-made letters, numbers and symbols.</li>
+          <li><code>length = int(input())</code> – Gets the password length from the user.</li>
+          <li><code>int()</code> – Changes the typed text into a number.</li>
+          <li><code>string.ascii_letters</code> – All small and capital letters.</li>
+          <li><code>string.digits</code> – Numbers 0–9.</li>
+          <li><code>string.punctuation</code> – Symbols like @, # and $.</li>
+          <li><code>password = ""</code> – Starts with an empty password.</li>
+          <li><code>for i in range(length)</code> – Repeats once for each character.</li>
+          <li><code>random.choice(characters)</code> – Picks one random character.</li>
+          <li><code>password +=</code> – Adds the character to the password.</li>
+          <li><code>print()</code> – Displays the final password.</li>
+        </ol>
+        <p class="note">Note: The password is different every time you run the program.</p>
+        <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project/blob/main/password_generator.py">View password_generator.py on GitHub</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>Word Guessing Game</summary>
+      <div class="proj">
+        <p>The computer picks a secret word and the player guesses it one letter at a time.</p>
+        <h3>Code</h3>
+        <pre><code>import random    # used to pick a random word
+
+words = [&quot;python&quot;, &quot;laptop&quot;, &quot;coding&quot;, &quot;github&quot;, &quot;network&quot;]   # word list
+
+word = random.choice(words)        # Step 1: computer picks a secret word
+guessed = [&quot;_&quot;] * len(word)        # Step 2: blanks for each letter
+attempts = 6                       # Step 3: wrong guesses allowed
+
+print(&quot;Guess the word!&quot;)
+
+# Step 6: keep playing until attempts finish or the word is complete
+while attempts &gt; 0 and &quot;_&quot; in guessed:
+    print(&quot; &quot;.join(guessed))                      # show the current progress
+    letter = input(&quot;Guess a letter: &quot;).lower()    # Step 4: take the player&#x27;s guess
+
+    if letter in word:
+        for i in range(len(word)):                # fill the letter in every place it appears
+            if word[i] == letter:
+                guessed[i] = letter
+    else:
+        attempts -= 1                             # Step 5: wrong guess loses one attempt
+        print(&quot;Wrong! Attempts left:&quot;, attempts)
+
+# Show the final result
+if &quot;_&quot; not in guessed:
+    print(&quot;You won! The word is&quot;, word)
+else:
+    print(&quot;You lost. The word was&quot;, word)</code></pre>
+        <h3>Output</h3>
+        <pre><code>Guess the word!
+_ _ _ _ _ _
+Guess a letter: l
+l _ _ _ _ _
+Guess a letter: a
+l a _ _ _ _
+Guess a letter: z
+Wrong! Attempts left: 5
+l a _ _ _ _
+Guess a letter: p
+l a p _ _ p
+Guess a letter: t
+l a p t _ p
+Guess a letter: o
+You won! The word is laptop</code></pre>
+        <h3>Explanation</h3>
+        <ol>
+          <li><code>import random</code> – Lets the program pick a random word.</li>
+          <li><code>words = [...]</code> – A list of secret words.</li>
+          <li><code>random.choice(words)</code> – Picks one secret word.</li>
+          <li><code>guessed = ["_"] * len(word)</code> – Makes one blank for each letter.</li>
+          <li><code>attempts = 6</code> – The number of wrong guesses allowed.</li>
+          <li><code>while attempts &gt; 0 and "_" in guessed</code> – Keeps playing until attempts finish or the word is complete.</li>
+          <li><code>" ".join(guessed)</code> – Shows the blanks with spaces between them.</li>
+          <li><code>input().lower()</code> – Gets the letter and changes it to a small letter.</li>
+          <li><code>if letter in word</code> – Checks whether the letter is in the word.</li>
+          <li><code>for i in range(len(word))</code> – Checks every position in the word.</li>
+          <li><code>guessed[i] = letter</code> – Fills the letter in its place.</li>
+          <li><code>attempts -= 1</code> – Reduces the attempts after a wrong guess.</li>
+          <li><code>if "_" not in guessed</code> – If no blanks are left, the player wins. Otherwise the player loses.</li>
+        </ol>
+        <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project/blob/main/word_guessing_game.py">View word_guessing_game.py on GitHub</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>Slot Machine Game</summary>
+      <div class="proj">
+        <p>The player bets coins and the machine spins 3 random symbols.</p>
+        <h3>Code</h3>
+        <pre><code>import random    # used to spin the machine
+
+symbols = [&quot;Cherry&quot;, &quot;Lemon&quot;, &quot;Bell&quot;, &quot;Star&quot;, &quot;Seven&quot;]   # symbols on the machine
+balance = 100                                            # Step 1: starting coins
+
+print(&quot;Slot Machine Game&quot;)
+print(&quot;Starting balance:&quot;, balance, &quot;coins&quot;)
+
+while balance &gt; 0:                                       # Step 6: play until coins finish
+    bet = int(input(&quot;\nEnter your bet (0 to quit): &quot;))   # Step 2: ask for a bet
+
+    if bet == 0:                  # player chooses to stop
+        break
+    if bet &gt; balance:             # cannot bet more than the balance
+        print(&quot;Not enough balance!&quot;)
+        continue
+
+    balance -= bet                                        # Step 3: take the bet from the balance
+    result = [random.choice(symbols) for i in range(3)]   # Step 4: spin 3 random symbols
+    print(&quot; | &quot;.join(result))
+
+    # Step 5: check the result and give the prize
+    if result[0] == result[1] == result[2]:               # all 3 match
+        balance += bet * 5
+        print(&quot;Jackpot! You win&quot;, bet * 5, &quot;coins&quot;)
+    elif result[0] == result[1] or result[1] == result[2] or result[0] == result[2]:   # any 2 match
+        balance += bet * 2
+        print(&quot;Two match! You win&quot;, bet * 2, &quot;coins&quot;)
+    else:
+        print(&quot;No match. You lose&quot;)
+
+    print(&quot;Balance:&quot;, balance, &quot;coins&quot;)
+
+print(&quot;\nGame over. Final balance:&quot;, balance, &quot;coins&quot;)</code></pre>
+        <h3>Output</h3>
+        <pre><code>Slot Machine Game
+Starting balance: 100 coins
+
+Enter your bet (0 to quit): 20
+Lemon | Lemon | Star
+Two match! You win 40 coins
+Balance: 120 coins
+
+Enter your bet (0 to quit): 10
+Bell | Seven | Lemon
+No match. You lose
+Balance: 110 coins
+
+Enter your bet (0 to quit): 0
+
+Game over. Final balance: 110 coins</code></pre>
+        <h3>Explanation</h3>
+        <ol>
+          <li><code>import random</code> – Lets the machine pick random symbols.</li>
+          <li><code>symbols = [...]</code> – The symbols on the machine.</li>
+          <li><code>balance = 100</code> – The starting coins.</li>
+          <li><code>while balance &gt; 0</code> – Keeps the game running while coins remain.</li>
+          <li><code>int(input())</code> – Gets the bet as a number.</li>
+          <li><code>if bet == 0: break</code> – Quits the game.</li>
+          <li><code>if bet &gt; balance: continue</code> – Stops a bet bigger than the balance and asks again.</li>
+          <li><code>balance -= bet</code> – Takes the bet from the balance.</li>
+          <li><code>random.choice(symbols) for i in range(3)</code> – Spins 3 random symbols.</li>
+          <li><code>" | ".join(result)</code> – Shows the symbols with a bar between them.</li>
+          <li><code>result[0] == result[1] == result[2]</code> – All 3 match: the player wins bet × 5.</li>
+          <li><code>elif</code> – Any 2 match: the player wins bet × 2.</li>
+          <li><code>else</code> – No match: the player loses the bet.</li>
+          <li><code>print("Balance:")</code> – Shows the balance after each spin.</li>
+        </ol>
+        <p class="note">Note: The symbols are different every time you play.</p>
+        <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project/blob/main/slot_machine.py">View slot_machine.py on GitHub</a></p>
+      </div>
+    </details>
+    <details>
+      <summary>ATM Simulation</summary>
+      <div class="proj">
+        <p>Works like a simple ATM where the user can check balance, deposit and withdraw money.</p>
+        <h3>Code</h3>
+        <pre><code>balance = 5000          # Step 1: starting money in the account
+correct_pin = &quot;1234&quot;    # Step 1: the correct PIN
+attempts = 3            # Step 2: PIN attempts allowed
+logged_in = False       # becomes True when the PIN is correct
+
+# Step 2: PIN check
+while attempts &gt; 0:
+    pin = input(&quot;Enter your PIN: &quot;)
+    if pin == correct_pin:
+        logged_in = True
+        break
+    attempts -= 1
+    print(&quot;Wrong PIN. Attempts left:&quot;, attempts)
+
+if not logged_in:
+    print(&quot;Card blocked.&quot;)
+else:
+    while True:                       # Step 5: keep showing the menu until exit
+        # Step 3: the menu
+        print(&quot;\n1. Check balance&quot;)
+        print(&quot;2. Deposit&quot;)
+        print(&quot;3. Withdraw&quot;)
+        print(&quot;4. Exit&quot;)
+        choice = input(&quot;Choose an option: &quot;)
+
+        if choice == &quot;1&quot;:
+            print(&quot;Balance: Rs.&quot;, balance)
+        elif choice == &quot;2&quot;:
+            amount = int(input(&quot;Enter deposit amount: &quot;))
+            balance += amount                              # Step 4: add money
+            print(&quot;Deposited. New balance: Rs.&quot;, balance)
+        elif choice == &quot;3&quot;:
+            amount = int(input(&quot;Enter withdrawal amount: &quot;))
+            if amount &gt; balance:                           # cannot withdraw more than balance
+                print(&quot;Insufficient balance&quot;)
+            else:
+                balance -= amount                          # Step 4: remove money
+                print(&quot;Please collect your cash. New balance: Rs.&quot;, balance)
+        elif choice == &quot;4&quot;:
+            print(&quot;Thank you for using the ATM&quot;)
+            break
+        else:
+            print(&quot;Invalid option&quot;)</code></pre>
+        <h3>Output</h3>
+        <pre><code>Enter your PIN: 1111
+Wrong PIN. Attempts left: 2
+Enter your PIN: 1234
+
+1. Check balance
+2. Deposit
+3. Withdraw
+4. Exit
+Choose an option: 1
+Balance: Rs. 5000
+
+1. Check balance
+2. Deposit
+3. Withdraw
+4. Exit
+Choose an option: 2
+Enter deposit amount: 1000
+Deposited. New balance: Rs. 6000
+
+1. Check balance
+2. Deposit
+3. Withdraw
+4. Exit
+Choose an option: 3
+Enter withdrawal amount: 500
+Please collect your cash. New balance: Rs. 5500
+
+1. Check balance
+2. Deposit
+3. Withdraw
+4. Exit
+Choose an option: 4
+Thank you for using the ATM</code></pre>
+        <h3>Explanation</h3>
+        <ol>
+          <li><code>balance = 5000</code> – The starting money in the account.</li>
+          <li><code>correct_pin = "1234"</code> – The correct PIN.</li>
+          <li><code>attempts = 3</code> – The number of PIN tries allowed.</li>
+          <li><code>logged_in = False</code> – Becomes <code>True</code> when the PIN is correct.</li>
+          <li><code>while attempts &gt; 0</code> – Asks for the PIN until the attempts finish.</li>
+          <li><code>break</code> – Stops the PIN loop when the PIN is correct.</li>
+          <li><code>if not logged_in</code> – Blocks the card after 3 wrong tries.</li>
+          <li><code>while True</code> – Shows the menu again and again.</li>
+          <li><code>choice = input()</code> – Gets the menu option from the user.</li>
+          <li><code>if</code>, <code>elif</code> – Runs the option the user chose.</li>
+          <li><code>balance += amount</code> – Adds money for a deposit.</li>
+          <li><code>balance -= amount</code> – Removes money for a withdrawal.</li>
+          <li><code>amount &gt; balance</code> – Shows "Insufficient balance" if the money is not enough.</li>
+          <li><code>break</code> (option 4) – Exits the ATM.</li>
+        </ol>
+        <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project/blob/main/atm_simulation.py">View atm_simulation.py on GitHub</a></p>
+      </div>
+    </details>
+    <p><a href="https://github.com/dharshinipriyasenthil123-blip/python-mini-project">See all projects on GitHub</a></p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <p>Computer Science, Nehru Memorial College (Bharathidasan University), Tiruchirappalli</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>The best way to reach me is on <a href="https://www.linkedin.com/in/priyadharshini-s-61b735430">LinkedIn</a>.</p>
+  </section>
+</main>
+<footer>&copy; 2026 S. Priyadharshini</footer>
+</body>
+</html>
